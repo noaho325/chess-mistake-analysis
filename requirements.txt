@@ -1,0 +1,10 @@
+requests
+python-chess
+pandas
+pyarrow
+matplotlib
+statsmodels
+scikit-learn
+tqdm
+streamlit
+pytest
