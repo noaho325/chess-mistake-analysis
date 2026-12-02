@@ -9,7 +9,8 @@ import requests
 
 import config
 
-# this is the folder where the monthly game files get saved
+# main folder for downloaded games
+# each player gets their own folder inside it
 RAW_DIR = Path("data/raw")
 
 
@@ -37,17 +38,19 @@ def get_json(url):
     raise SystemExit(f"Gave up after repeated rate limits: {url}")
 
 
-# asks chess.com for the list of months i have played games in
+# asks chess.com for the list of months the player has games in
 def list_archives(username):
-    url = f"https://api.chess.com/pub/player/{username.lower()}/games/archives"
+    url = f"https://api.chess.com/pub/player/{username}/games/archives"
     return get_json(url)["archives"]
 
 
-# goes through every month and saves it as its own file
+# goes through every month and saves it in the player's own folder
 # months already saved get skipped
 # the current month always downloads again because it still gets new games
 def download_all(username):
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    username = username.lower()
+    player_dir = RAW_DIR / username
+    player_dir.mkdir(parents=True, exist_ok=True)
 
     now = datetime.now(timezone.utc)
     current_month = f"{now.year}_{now.month:02d}"
@@ -60,7 +63,7 @@ def download_all(username):
         # the link ends with the year and month so grab those for the file name
         year, month = url.rstrip("/").split("/")[-2:]
         name = f"{year}_{month}"
-        path = RAW_DIR / f"{name}.json"
+        path = player_dir / f"{name}.json"
 
         if path.exists() and name != current_month:
             # already have this month so just read it

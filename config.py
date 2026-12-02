@@ -6,7 +6,7 @@ ENGINE_PATH = "/opt/homebrew/bin/stockfish"
 ENGINE_DEPTH = 12
 ENGINE_THREADS = 2
 
-# Which games to analyse 
+# Which games to analyse
 TIME_CLASSES = ["bullet", "blitz", "rapid"]
 
 # Mistake thresholds
